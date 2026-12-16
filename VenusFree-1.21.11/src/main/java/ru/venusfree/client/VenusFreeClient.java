@@ -11,12 +11,17 @@ public final class VenusFreeClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
-            long window = client.getWindow().getWindow();
-            boolean rightShiftDown = GLFW.glfwGetKey(window, GLFW.GLFW_KEY_RIGHT_SHIFT) == GLFW.GLFW_PRESS;
+            long window = client.getWindow().getHandle();
+
+            boolean rightShiftDown = GLFW.glfwGetKey(
+                window,
+                GLFW.GLFW_KEY_RIGHT_SHIFT
+            ) == GLFW.GLFW_PRESS;
 
             if (rightShiftDown && !rightShiftWasDown && client.screen == null) {
                 client.setScreen(new VenusFreeScreen());
             }
+
             rightShiftWasDown = rightShiftDown;
         });
     }
