@@ -9,16 +9,11 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-
-    defaults:
-      run:
-        working-directory: Venus
-
     steps:
-      - name: Checkout repository
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Set up Java 21
+      - name: Set up Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -29,10 +24,11 @@ jobs:
         with:
           gradle-version: '8.14'
 
-      - name: Build VenusFree
+      - name: Build
+        working-directory: Venus
         run: gradle build
 
-      - name: Upload build
+      - name: Upload
         uses: actions/upload-artifact@v4
         with:
           name: VenusFree-1.21.11
