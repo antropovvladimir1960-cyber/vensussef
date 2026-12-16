@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "venusfree",
+  "version": "${version}",
+  "name": "VenusFree",
+  "description": "VenusFree client base for Minecraft 1.21.11.",
+  "authors": ["VenusFree contributors"],
+  "license": "All-Rights-Reserved",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["ru.venusfree.client.VenusFreeClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
