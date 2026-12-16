@@ -26,5 +26,5 @@ jobs:
       - name: Upload JAR
         uses: actions/upload-artifact@v4
         with:
-          name: VenusFree
-          path: '**/build/libs/*.jar
+          name: VenusFree 
+           path: '**/build/libs/*.jar'
