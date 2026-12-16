@@ -1,28 +1,40 @@
-package ru.venusfree.client;
+Run gradle build
+Starting a Gradle Daemon (subsequent builds will be faster)
 
-import net.fabricmc.api.ClientModInitializer;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.minecraft.client.Minecraft;
-import org.lwjgl.glfw.GLFW;
+> Configure project :
+Fabric Loom: 1.14.10
 
-public final class VenusFreeClient implements ClientModInitializer {
-    private boolean rightShiftWasDown;
+Cannot remap modifiers because it does not exists in any of the targets [] or their parents.
 
-    @Override
-    public void onInitializeClient() {
-        ClientTickEvents.END_CLIENT_TICK.register(client -> {
+/home/runner/work/vensussef/vensussef/VenusFree-1.21.11/src/main/java/ru/venusfree/client/VenusFreeClient.java:14: error: cannot find symbol
             long window = client.getWindow().getHandle();
+                                            ^
+> Task :compileJava
+  symbol:   method getHandle()
+  location: class Window
 
-            boolean rightShiftDown = GLFW.glfwGetKey(
-                window,
-                GLFW.GLFW_KEY_RIGHT_SHIFT
-            ) == GLFW.GLFW_PRESS;
+1 error
+> Task :compileJava FAILED
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1797434088046.json
 
-            if (rightShiftDown && !rightShiftWasDown && client.screen == null) {
-                client.setScreen(new VenusFreeScreen());
-            }
 
-            rightShiftWasDown = rightShiftDown;
-        });
-    }
-}
+[Incubating] Problems report is available at: file:///home/runner/work/vensussef/vensussef/VenusFree-1.21.11/build/reports/problems/problems-report.html
+1 actionable task: 1 executed
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':compileJava'.
+> Compilation failed; see the compiler output below.
+  /home/runner/work/vensussef/vensussef/VenusFree-1.21.11/src/main/java/ru/venusfree/client/VenusFreeClient.java:14: error: cannot find symbol
+              long window = client.getWindow().getHandle();
+                                              ^
+    symbol:   method getHandle()
+    location: class Window
+  1 error
+
+* Try:
+> Check your code and dependencies to fix the compilation error(s)
+> Run with --scan to generate a Build Scan (powered by Develocity).
+
+BUILD FAILED in 16s
+Error: Process completed with exit code 1.
